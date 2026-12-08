@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add, complete, and filter tasks in a to-do list that saves in your browser.">
+  <meta name="theme-color" content="#f4f5ef">
+  <title>Interactive To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="app-header">
+      <div>
+        <h1>To-Do List</h1>
+        <p class="header-note">Plan your next steps and check them off.</p>
+      </div>
+      <div class="summary">
+        <p id="remaining-count" role="status" aria-atomic="true">0 tasks left</p>
+        <progress id="completion-progress" max="1" value="0" aria-label="Tasks completed"></progress>
+        <p id="completion-count">0 of 0 completed</p>
+      </div>
+    </header>
+
+    <section class="task-panel" aria-label="Manage tasks">
+      <form id="task-form" novalidate>
+        <label for="task-input">New task</label>
+        <div class="form-row">
+          <input id="task-input" type="text" placeholder="e.g. Review JavaScript notes" autocomplete="off" aria-describedby="input-message">
+          <button class="add-button" type="submit">Add task</button>
+        </div>
+        <p id="input-message" class="input-message" role="alert" hidden></p>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="Filter tasks">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" data-filter="done" aria-pressed="false">Done</button>
+        </div>
+        <button id="clear-completed" class="clear-button" type="button" disabled>Clear completed</button>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-label="Tasks" role="list"></ul>
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon" aria-hidden="true"></span>
+        <p id="empty-title">No tasks yet</p>
+        <p id="empty-description">Add your first task using the field above.</p>
+      </div>
+    </section>
+
+    <footer class="storage-footer">
+      <p id="storage-note" role="status">Tasks are saved in this browser.</p>
+    </footer>
+    <noscript><p class="input-message">Turn on JavaScript to add or update tasks.</p></noscript>
+  </main>
+</body>
+</html>
